@@ -13,22 +13,22 @@
   .ovladani input{width:100%;font-size:15px;padding:10px 12px;border:1px solid #ccc;border-radius:10px;margin:8px 0}
   .ovladani button{font-size:15px;font-weight:700;padding:10px 18px;border-radius:10px;border:0;background:#ff6b35;color:#fff;cursor:pointer}
   .list{display:flex;justify-content:center;padding:10px 0 40px}
-  .karta{width:105mm;height:148mm;background:#14213d;color:#fdf6ec;border-radius:6mm;padding:9mm 8mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;
+  .karta{width:99mm;height:210mm;background:#14213d;color:#fdf6ec;border-radius:6mm;padding:16mm 9mm 12mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .karta::before{content:"❄ ✦ ❄ ✦ ❄ ✦ ❄";position:absolute;top:3mm;left:0;right:0;font-size:9pt;letter-spacing:3mm;opacity:.35}
-  .karta .boj{width:20mm;height:20mm;margin-top:3mm}
-  .karta h2{font-size:21pt;line-height:1.05;margin:3mm 0 1.5mm;font-weight:900;letter-spacing:-.02em}
-  .karta .pro{font-size:11pt;color:#ffc857;font-weight:700;margin:0 0 5mm}
-  .karta .qr{background:#fffdf8;border-radius:4mm;padding:3.5mm;width:46mm;height:46mm;box-sizing:content-box}
+  .karta::before{content:"❄ ✦ ❄ ✦ ❄ ✦ ❄";position:absolute;top:6mm;left:0;right:0;font-size:9pt;letter-spacing:3mm;opacity:.35}
+  .karta .boj{width:28mm;height:28mm;margin-top:4mm}
+  .karta h2{font-size:27pt;line-height:1.05;margin:7mm 0 2.5mm;font-weight:900;letter-spacing:-.02em}
+  .karta .pro{font-size:13pt;color:#ffc857;font-weight:700;margin:0 0 11mm}
+  .karta .qr{background:#fffdf8;border-radius:5mm;padding:4.5mm;width:60mm;height:60mm;box-sizing:content-box}
   .karta .qr svg{width:100%;height:100%;display:block}
-  .karta .skenuj{font-size:11pt;font-weight:800;margin:4mm 0 2mm}
+  .karta .skenuj{font-size:14pt;font-weight:800;margin:8mm 0 2mm}
   .karta .info{font-size:8.6pt;line-height:1.45;color:#d3dbef;margin:0 2mm}
-  .karta .podpis{margin-top:auto;font-size:9pt;color:#aeb8d3}
+  .karta .podpis{margin-top:auto;font-size:11pt;color:#aeb8d3}
   @media print{
-    @page{size:A4;margin:12mm}
     body{background:#fff}
     .ovladani{display:none}
     .list{padding:30mm 0 0;justify-content:center}
+    @page{size:A4;margin:12mm}
     .karta{outline:0.3mm dashed #999;outline-offset:3mm}
   }
 </style>
@@ -39,7 +39,7 @@
   <p>Do pole napiš adresu aplikace (po nahrání na GitHub Pages je to něco jako <b>https://tvoje-jmeno.github.io/prezij-2027/</b>). Pokud tuhle stránku otevíráš už z GitHub Pages, adresa se vyplní sama.</p>
   <input id="url" type="url" placeholder="https://…github.io/prezij-2027/">
   <button id="tisk">Vytisknout kartičku</button>
-  <p>QR kód si před tiskem vyzkoušej naskenovat mobilem. Kartička má velikost A6 (čtvrtina A4), na tisk ji vystřihni.</p>
+  <p>QR kód si před tiskem vyzkoušej naskenovat mobilem. Kartička má formát DL (99 × 210 mm) do obálky DL. Vytiskni na A4 ve skutečné velikosti a vystřihni podle čárkované linky.</p>
 </div>
 <div class="list">
   <div class="karta">
