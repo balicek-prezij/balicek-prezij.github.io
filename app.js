@@ -252,6 +252,14 @@ function castice(ob) {
   }
 }
 
+// pozdrav podle denní doby (skutečný čas v telefonu)
+function pozdrav() {
+  const h = new Date().getHours(), o = esc(NASTAVENI.osloveni);
+  if (h >= 4 && h < 10) return `Dobré ráno, ${o}! ☀️`;
+  if (h >= 10 && h < 17) return `Ahoj ${o}! 👋`;
+  if (h >= 17 && h < 22) return `Krásný večer, ${o}! 🌙`;
+  return `Ještě vzhůru, ${o}? 🌟`;
+}
 // ---------- obrazovky ----------
 function hlavicka() {
   const jmeno = NASTAVENI.jmeno === "Romča" ? "Romču" : NASTAVENI.jmeno;
@@ -327,7 +335,7 @@ function obrazovkaDnes() {
     app.innerHTML = hlavicka() + postupHTML(p) + santaBar(d) + `
       <section class="darek-wrap">
         <div class="darek" id="darek"><div class="krabice"></div><div class="stuha-v"></div><div class="viko"></div><div class="stuha-h"></div><div class="masle">🎀</div></div>
-        <h2>${j === 0 ? `Ahoj ${esc(NASTAVENI.osloveni)}! 🎉` : `Dobrý den, ${esc(NASTAVENI.osloveni)}!`}</h2>
+        <h2>${j === 0 ? `Ahoj ${esc(NASTAVENI.osloveni)}! 🎉` : pozdrav()}</h2>
         <p>Dnešní dávka přežití je připravená.<br>${hezkeDatum(d)}</p>
         <button class="tlacitko" id="rozbalit">Rozbalit 🎁</button>
       </section>`;
