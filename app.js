@@ -600,3 +600,19 @@ setTimeout(zkontrolujAktualizaci, 1500);
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
+
+// Tajné přepnutí „Santova zařízení“ (vyřadí ze statistik i nainstalovanou apku na ploše,
+// která má na iPhonu vlastní úložiště): 5× rychle klepnout na ikonu v záhlaví.
+(() => {
+  let n = 0, t = 0;
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".hlava img")) return;
+    const ted = Date.now(); n = ted - t < 800 ? n + 1 : 1; t = ted;
+    if (n < 5) return;
+    n = 0;
+    try {
+      if (localStorage.getItem("prezijSanta")) { localStorage.removeItem("prezijSanta"); alert("Santa režim vypnut: toto zařízení se zase počítá do statistik."); }
+      else { localStorage.setItem("prezijSanta", "1"); alert("🎅 Santa režim zapnut: toto zařízení se nepočítá do statistik."); }
+    } catch {}
+  });
+})();

@@ -2,7 +2,7 @@
 // Vždy se nejdřív zkusí stáhnout nejnovější verze ze serveru,
 // mezipaměť se použije jen bez internetu.
 // Číslo verze zvyšuje nástroj _nastroje/doplnit.js automaticky.
-const VERZE = "prezij2027-v15";
+const VERZE = "prezij2027-v16";
 const SOUBORY = ["./", "index.html", "app.js", "obsah.js", "santa.js", "dny.js", "rozvrh.js", "manifest.webmanifest",
   "ikony/ikona-192.png", "ikony/ikona-512.png", "ikony/apple-touch-icon.png"];
 
