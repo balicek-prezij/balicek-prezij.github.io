@@ -252,6 +252,13 @@ function castice(ob) {
   }
 }
 
+// věta pod dávkou o zítřku (střídají se po dnech, nic neprozradí)
+const ZITRA_TEXTY = [
+  "Co tě čeká zítra? <b>Překvapení!</b> 🎁",
+  "Zítřejší dávka je zabalená a čeká. 🤫",
+  "Nespi moc dlouho, zítra tu něco bude. ⏰",
+  "Zítra zase tady? Budu čekat. 🎅",
+];
 // pozdrav podle denní doby (skutečný čas v telefonu)
 function pozdrav() {
   const h = new Date().getHours(), o = esc(NASTAVENI.osloveni);
@@ -329,7 +336,7 @@ function obrazovkaDnes() {
     ? `Zítra začíná rok ${ROK + 1}. Zvládla jsi to! 🥂`
     : zitra.cislo === 1 && !zitra.rozjezd
       ? `Zítra startuje <b>ostrá mise Přežij rok ${ROK}!</b> 🚀`
-      : zitra.typ === "special" && !zitra.chybi ? `Zítra tě čeká <b>něco speciálního</b> ⭐` : `Co tě čeká zítra? <b>Překvapení!</b> 🎁`;
+      : zitra.typ === "special" && !zitra.chybi ? `Zítra tě čeká <b>něco speciálního</b> ⭐` : ZITRA_TEXTY[j % ZITRA_TEXTY.length];
 
   if (!stav.otevreno[p.klic]) {
     app.innerHTML = hlavicka() + postupHTML(p) + santaBar(d) + `
