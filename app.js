@@ -29,6 +29,7 @@ const uloz = () => { try { localStorage.setItem(ULOZISTE, JSON.stringify(stav));
 function zaznam(cesta, titulek) {
   const kod = NASTAVENI.statistika;
   if (!kod || location.protocol === "file:") return;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;   // místní prototyp se nepočítá
   if (new URLSearchParams(location.search).has("datum")) return;          // testování přetočeného data
   try { if (localStorage.getItem("prezijSanta")) return; } catch {}      // Santovo vlastní zařízení
   const url = `https://${kod}.goatcounter.com/count?p=${encodeURIComponent(cesta)}&t=${encodeURIComponent(titulek || cesta)}&e=true&rnd=${Math.random().toString(36).slice(2)}`;

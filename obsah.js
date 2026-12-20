@@ -14,7 +14,7 @@ const NASTAVENI = {
   "osloveni": "Romčo",
   "rok": 2027,
   "start": "2026-12-18",
-  "statistika": "",
+  "statistika": "balicek-prezij",
   "odesilatel": "tvůj Secret Santa 🎅"
 };
 
