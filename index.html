@@ -160,6 +160,10 @@ a{color:inherit}
 .video .play span{width:68px;height:68px;border-radius:50%;background:rgba(255,107,53,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .video .play span::after{content:"";border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
 .zdroj{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 2px;padding:11px 14px;border-radius:14px;background:#f5efe4;color:var(--text);text-decoration:none;font-weight:700;font-size:15px}
+.audio{margin:14px 0 2px;padding:12px 14px;border-radius:14px;background:#f5efe4}
+.audio-nadpis{font-weight:700;font-size:15px;margin-bottom:8px}
+.audio audio{width:100%;display:block}
+.audio-popis{font-size:13px;color:var(--sedy);margin-top:6px}
 .zdroj span{font-weight:500;font-size:13px;color:var(--sedy)}
 .video-info{font-size:14px;color:var(--sedy);margin:8px 2px 0}
 .karta-pata{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 14px 20px;border-top:1px dashed var(--linka);margin-top:14px}
@@ -240,7 +244,7 @@ a{color:inherit}
   // Načte skripty aplikace. VERZE_SKRIPTU zvyšuje nástroj _nastroje/doplnit.js.
   // Po automatické aktualizaci se přidá jedinečná přípona, aby prohlížeč nevzal starou kopii z paměti.
   (function () {
-    var VERZE_SKRIPTU = "13", obnova = "";
+    var VERZE_SKRIPTU = "14", obnova = "";
     try { obnova = sessionStorage.getItem("prezijObnova") || ""; } catch (e) {}
     ["obsah.js", "santa.js", "dny.js", "rozvrh.js", "app.js"].forEach(function (f) {
       document.write('<script src="' + f + '?v=' + VERZE_SKRIPTU + obnova + '"><\/script>');

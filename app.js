@@ -126,6 +126,7 @@ function kartaHTML(p) {
       <h3>${esc(nadpis)}</h3>
       ${telo}
       ${video}
+      ${p.audio ? `<div class="audio"><div class="audio-nadpis">🎧 ${esc(p.audio.titulek || "Poslechni si záznam")}</div><audio controls preload="none" src="${esc(p.audio.url)}"></audio>${p.audio.popis ? `<div class="audio-popis">${esc(p.audio.popis)}</div>` : ""}</div>` : ""}
       ${p.zdroj ? `<a class="zdroj" data-klic="${p.klic}" href="${esc(p.zdroj.url)}" target="_blank" rel="noopener">🔗 Přečti si víc<span>${esc(p.zdroj.popis || "zdroj")}</span></a>` : ""}
     </div>
     <div class="karta-pata">
