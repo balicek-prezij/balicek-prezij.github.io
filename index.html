@@ -244,7 +244,7 @@ a{color:inherit}
   // Načte skripty aplikace. VERZE_SKRIPTU zvyšuje nástroj _nastroje/doplnit.js.
   // Po automatické aktualizaci se přidá jedinečná přípona, aby prohlížeč nevzal starou kopii z paměti.
   (function () {
-    var VERZE_SKRIPTU = "18", obnova = "";
+    var VERZE_SKRIPTU = "19", obnova = "";
     try { obnova = sessionStorage.getItem("prezijObnova") || ""; } catch (e) {}
     ["obsah.js", "santa.js", "dny.js", "rozvrh.js", "app.js"].forEach(function (f) {
       document.write('<script src="' + f + '?v=' + VERZE_SKRIPTU + obnova + '"><\/script>');
